@@ -1,0 +1,71 @@
+{
+  "name": "EvaluationFinding",
+  "type": "object",
+  "properties": {
+    "finding_id": {
+      "type": "string"
+    },
+    "evaluation_id": {
+      "type": "string"
+    },
+    "finding_type": {
+      "type": "string",
+      "enum": [
+        "support",
+        "contradiction",
+        "missing_input",
+        "exception",
+        "anomaly",
+        "warning",
+        "information"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "blue",
+        "purple",
+        "purple",
+        "yellow",
+        "gray"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "supporting_input_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contradicting_input_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "severity_or_priority": {
+      "type": "string",
+      "description": "Only populated where the applicable RuleVersion genuinely defines it. Never invented."
+    },
+    "uncertainty": {
+      "type": "string"
+    },
+    "machine_generated": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by_or_process": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "finding_id",
+    "evaluation_id",
+    "finding_type"
+  ],
+  "rls": {}
+}

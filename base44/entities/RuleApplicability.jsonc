@@ -1,0 +1,53 @@
+{
+  "name": "RuleApplicability",
+  "type": "object",
+  "properties": {
+    "applicability_id": {
+      "type": "string"
+    },
+    "rule_version_id": {
+      "type": "string"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "input_set_id": {
+      "type": "string"
+    },
+    "applicability_outcome": {
+      "type": "string",
+      "enum": [
+        "applicable",
+        "not_applicable",
+        "uncertain",
+        "insufficient_information"
+      ],
+      "enumColors": [
+        "green",
+        "gray",
+        "purple",
+        "blue"
+      ]
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "evaluated_by_or_process": {
+      "type": "string"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "applicability_id",
+    "rule_version_id",
+    "context_id",
+    "applicability_outcome"
+  ],
+  "rls": {}
+}

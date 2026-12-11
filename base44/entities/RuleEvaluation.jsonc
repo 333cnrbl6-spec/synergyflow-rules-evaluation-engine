@@ -1,0 +1,92 @@
+{
+  "name": "RuleEvaluation",
+  "type": "object",
+  "properties": {
+    "evaluation_id": {
+      "type": "string"
+    },
+    "rule_version_id": {
+      "type": "string",
+      "description": "The exact rule version applied. Never rewritten by a later version."
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "input_set_id": {
+      "type": "string"
+    },
+    "applicability_id": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "satisfied",
+        "not_satisfied",
+        "partially_satisfied",
+        "insufficient_evidence",
+        "indeterminate",
+        "conflicting_evidence",
+        "not_applicable"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "blue",
+        "purple",
+        "yellow",
+        "gray"
+      ]
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "evaluation_method": {
+      "type": "string"
+    },
+    "evaluated_by_or_process": {
+      "type": "string"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "uncertainty_or_limitations": {
+      "type": "string"
+    },
+    "machine_generated": {
+      "type": "boolean"
+    },
+    "processing_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "evaluating",
+        "completed",
+        "failed",
+        "retry_pending",
+        "manual_review_required"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "red",
+        "yellow",
+        "purple"
+      ]
+    },
+    "superseded_by_evaluation_id": {
+      "type": "string",
+      "description": "Reserved for genuine re-evaluations. Never used for retries."
+    }
+  },
+  "required": [
+    "evaluation_id",
+    "rule_version_id",
+    "context_id",
+    "processing_status"
+  ],
+  "rls": {}
+}

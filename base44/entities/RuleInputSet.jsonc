@@ -1,0 +1,77 @@
+{
+  "name": "RuleInputSet",
+  "type": "object",
+  "properties": {
+    "input_set_id": {
+      "type": "string"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "rule_version_id": {
+      "type": "string"
+    },
+    "evidence_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_type": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "state_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "input_snapshot": {
+      "type": "object",
+      "description": "Frozen snapshot of the inputs, evidence and state the evaluation relied upon."
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "captured_by_or_process": {
+      "type": "string"
+    },
+    "provenance_notes": {
+      "type": "string"
+    },
+    "completeness_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "incomplete",
+        "conflicting",
+        "unavailable"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "gray"
+      ]
+    }
+  },
+  "required": [
+    "input_set_id",
+    "context_id",
+    "rule_version_id",
+    "completeness_status"
+  ],
+  "rls": {}
+}

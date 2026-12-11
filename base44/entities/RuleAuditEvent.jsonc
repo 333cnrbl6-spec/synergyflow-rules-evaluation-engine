@@ -1,0 +1,60 @@
+{
+  "name": "RuleAuditEvent",
+  "type": "object",
+  "properties": {
+    "audit_event_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_type": {
+      "type": "string",
+      "enum": [
+        "human",
+        "system",
+        "process"
+      ],
+      "enumColors": [
+        "blue",
+        "gray",
+        "gray"
+      ]
+    },
+    "actor_reference": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "record_type": {
+      "type": "string"
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "rule_id": {
+      "type": "string"
+    },
+    "rule_version_id": {
+      "type": "string"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "provenance_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "audit_event_id",
+    "timestamp",
+    "actor_type",
+    "event_type"
+  ],
+  "rls": {}
+}

@@ -1,0 +1,61 @@
+{
+  "name": "RuleDefinition",
+  "type": "object",
+  "properties": {
+    "rule_id": {
+      "type": "string",
+      "description": "Stable identity of the rule across all its versions."
+    },
+    "rule_code": {
+      "type": "string",
+      "description": "Short human-readable code, e.g. ROUTE-VERIFY."
+    },
+    "rule_name": {
+      "type": "string"
+    },
+    "rule_family": {
+      "type": "string",
+      "description": "Rule pack family. Vertical-agnostic label supplied by the rule pack."
+    },
+    "description": {
+      "type": "string"
+    },
+    "governing_context_type": {
+      "type": "string",
+      "description": "The context type this rule is authored against. No vertical-specific fields exist on this entity."
+    },
+    "owner_or_authority_reference": {
+      "type": "string"
+    },
+    "current_version_id": {
+      "type": "string",
+      "description": "rule_version_id of the currently active version, if any."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "inactive",
+        "retired"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "gray",
+        "red"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "rule_id",
+    "rule_code",
+    "rule_name",
+    "status"
+  ],
+  "rls": {}
+}

@@ -1,0 +1,89 @@
+{
+  "name": "RuleVersion",
+  "type": "object",
+  "properties": {
+    "rule_version_id": {
+      "type": "string",
+      "description": "Immutable identifier of this version."
+    },
+    "rule_id": {
+      "type": "string"
+    },
+    "version_number": {
+      "type": "number"
+    },
+    "version_label": {
+      "type": "string",
+      "description": "e.g. v1, v2."
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "rule_statement": {
+      "type": "string"
+    },
+    "applicability_definition": {
+      "type": "object",
+      "description": "Structured applicability definition: context_types, required_context_fields, condition."
+    },
+    "evaluation_definition": {
+      "type": "object",
+      "description": "Structured evaluation definition: checks using generic primitives only, plus optional indeterminate_when."
+    },
+    "required_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_evidence_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_authority_required": {
+      "type": "boolean"
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "change_reason": {
+      "type": "string"
+    },
+    "supersedes_rule_version_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "superseded",
+        "withdrawn"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "gray",
+        "red"
+      ]
+    }
+  },
+  "required": [
+    "rule_version_id",
+    "rule_id",
+    "version_number",
+    "status"
+  ],
+  "rls": {}
+}

@@ -1,0 +1,66 @@
+{
+  "name": "EvaluationException",
+  "type": "object",
+  "properties": {
+    "exception_id": {
+      "type": "string"
+    },
+    "evaluation_id": {
+      "type": "string"
+    },
+    "rule_version_id": {
+      "type": "string"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "exception_type": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "requested_by": {
+      "type": "string"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "under_review",
+        "approved",
+        "rejected",
+        "resolved",
+        "withdrawn"
+      ],
+      "enumColors": [
+        "yellow",
+        "purple",
+        "green",
+        "red",
+        "green",
+        "gray"
+      ]
+    },
+    "resolution_reason": {
+      "type": "string"
+    },
+    "resolved_by": {
+      "type": "string"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "exception_id",
+    "evaluation_id",
+    "status"
+  ],
+  "rls": {}
+}

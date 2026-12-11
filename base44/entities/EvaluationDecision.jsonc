@@ -1,0 +1,66 @@
+{
+  "name": "EvaluationDecision",
+  "type": "object",
+  "properties": {
+    "decision_id": {
+      "type": "string"
+    },
+    "evaluation_id": {
+      "type": "string"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "rule_version_id": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "accept_evaluation",
+        "reject_evaluation",
+        "request_more_information",
+        "approve_exception",
+        "reject_exception",
+        "authorise_downstream_state",
+        "hold",
+        "superseded"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "blue",
+        "green",
+        "red",
+        "green",
+        "yellow",
+        "gray"
+      ]
+    },
+    "decision_reason": {
+      "type": "string"
+    },
+    "decision_maker": {
+      "type": "string"
+    },
+    "authority_or_role": {
+      "type": "string"
+    },
+    "decision_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authority_basis": {
+      "type": "string"
+    },
+    "superseded_by_decision_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision_id",
+    "evaluation_id",
+    "decision"
+  ],
+  "rls": {}
+}

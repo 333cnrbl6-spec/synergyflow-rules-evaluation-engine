@@ -1,0 +1,28 @@
+{
+  "name": "RuleContext",
+  "type": "object",
+  "properties": {
+    "context_id": {
+      "type": "string"
+    },
+    "context_type": {
+      "type": "string",
+      "description": "Demonstration context boundary type. Deliberately generic."
+    },
+    "external_reference": {
+      "type": "string"
+    },
+    "context_summary": {
+      "type": "string"
+    },
+    "current_operational_state": {
+      "type": "object",
+      "description": "Free-form state for the demonstration boundary. Not part of the candidate shared spine."
+    }
+  },
+  "required": [
+    "context_id",
+    "context_type"
+  ],
+  "rls": {}
+}
