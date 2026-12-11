@@ -25,7 +25,8 @@ export function useWorkbenchData() {
     );
     const next = {};
     names.forEach((name, index) => {
-      next[name] = results[index]?.items || [];
+      const result = results[index];
+      next[name] = Array.isArray(result) ? result : result?.items || [];
     });
     setData(next);
     setError(null);

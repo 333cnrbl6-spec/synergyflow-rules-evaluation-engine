@@ -257,7 +257,8 @@ export async function retryEvaluation({ evaluation, ruleVersion, inputSet, actor
   const existing = await base44.entities.EvaluationFinding.filter({
     evaluation_id: evaluation.evaluation_id,
   });
-  for (const finding of existing.items || []) {
+  const stale = Array.isArray(existing) ? existing : existing?.items || [];
+  for (const finding of stale) {
     await base44.entities.EvaluationFinding.delete(finding.id);
   }
 
